@@ -9,7 +9,7 @@ const Navbar = () => {
   const [isActive, setIsActive] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="p-4">
+    <div className="p-4 sticky top-0 z-99">
       <div className="flex justify-between items-center">
         <h1 className="text-white font-bold text-xl">My Portofolio</h1>
         <div className="flex">

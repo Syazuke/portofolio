@@ -1,6 +1,7 @@
-import { CodeXml, Layers, Terminal, Zap } from "lucide-react";
+import { CodeXml, ExternalLink, Layers, Terminal, Zap } from "lucide-react";
 import img1 from "../../../public/ayatulMuthmainnah.png";
 import img2 from "../../../public/littleBlueming.png";
+import comingSoon from "../../../public/coming soon.jpg";
 
 export const Myskill = [
   {
@@ -82,6 +83,7 @@ export const CardProjects = [
     title: "DKM Ayatul Muthmainnah",
     desc: "Platform e-commerce ringan untuk katalog buket premium Little Blueming. Memudahkan pelanggan menjelajahi produk dan melakukan pemesanan custom langsung via WhatsApp.",
     tech: ["NextJs", "React", "Tailwind Css"],
+    href: "https://ayatul-muthmainnah.vercel.app/",
   },
   {
     id: 2,
@@ -89,5 +91,82 @@ export const CardProjects = [
     title: "Little Blueming",
     desc: "Sistem informasi terpadu untuk DKM Ayatul Muthmainnah. Memfasilitasi digitalisasi layanan Lembaga Amil Zakat serta manajemen tagihan dan pembayaran SPP sekolah secara praktis.",
     tech: ["NextJs", "React", "Tailwind Css"],
+    href: "https://little-blueming.vercel.app/",
+  },
+  {
+    id: 3,
+    img: comingSoon,
+    title: "Coming Soon",
+    desc: "cooming soon",
+    tech: ["NextJs", "React", "Tailwind Css"],
+    href: "",
+  },
+  {
+    id: 4,
+    img: comingSoon,
+    title: "Coming Soon",
+    desc: "cooming soon",
+    tech: ["NextJs", "React", "Tailwind Css"],
+    href: "",
+  },
+  {
+    id: 5,
+    img: comingSoon,
+    title: "Coming Soon",
+    desc: "cooming soon",
+    tech: ["NextJs", "React", "Tailwind Css"],
+    href: "",
+  },
+  {
+    id: 6,
+    img: comingSoon,
+    title: "Coming Soon",
+    desc: "cooming soon",
+    tech: ["NextJs", "React", "Tailwind Css"],
+    href: "",
+  },
+  {
+    id: 7,
+    img: comingSoon,
+    title: "Coming Soon",
+    desc: "cooming soon",
+    tech: ["NextJs", "React", "Tailwind Css"],
+    href: "",
+  },
+  {
+    id: 8,
+    img: comingSoon,
+    title: "Coming Soon",
+    desc: "cooming soon",
+    tech: ["NextJs", "React", "Tailwind Css"],
+    href: "",
+  },
+  {
+    id: 9,
+    img: comingSoon,
+    title: "Coming Soon",
+    desc: "cooming soon",
+    tech: ["NextJs", "React", "Tailwind Css"],
+    href: "",
+  },
+  {
+    id: 10,
+    img: comingSoon,
+    title: "Coming Soon",
+    desc: "cooming soon",
+    tech: ["NextJs", "React", "Tailwind Css"],
+    href: "",
+  },
+];
+
+export const LogoInCard = [
+  {
+    name: "Github",
+    logo: <i className="fa-brands fa-github text-xl"></i>,
+    href: "https://github.com/Syazuke",
+  },
+  {
+    name: "ExternalLink",
+    logo: <ExternalLink />,
   },
 ];

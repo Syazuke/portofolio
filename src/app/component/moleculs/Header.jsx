@@ -12,8 +12,11 @@ const Header = () => {
   return (
     <>
       <SideRays className="min-h-screen">
-        <div>
-          <div id="about" className="flex flex-col gap-10 items-center p-6">
+        <div className="">
+          <div
+            id="about"
+            className="flex flex-col gap-10 items-center p-6 md:w-[60%]"
+          >
             <div className="w-full flex flex-col gap-6">
               <p className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full text-xs font-medium bg-[#22d3ee]/8 border border-[#22d3ee]/20 text-[#22d3ee] font-mono">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]"></span>{" "}
@@ -26,16 +29,16 @@ const Header = () => {
                   className="text-primary"
                 />
               </div>
-              <p className="text-zinc-500">
+              <p className="text-zinc-500 md:text-xl">
                 Senior software engineer obsessed with performance, developer
                 experience, and the intersection of code and craft. 8 years
                 building products that ship.
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 md:grid-cols-2 gap-2 w-[85%]">
                 {Myskill.map((i) => (
                   <div
                     key={i.id}
-                    className="flex flex-row items-center gap-3 rounded-2xl px-2 py-4 bg-white/2.5 border border-white/6"
+                    className="flex flex-row items-center gap-3 rounded-2xl px-2 py-4 md:px-5 bg-white/2.5 border border-white/6"
                   >
                     <p className="text-primary">{i.logo}</p>
                     <div className="flex flex-col leading-4">
@@ -70,10 +73,18 @@ const Header = () => {
               <ArrowDown size={16} className="opacity-60" />
             </Link>
           </motion.div>
-          <div className="relative w-full flex items-center justify-center">
+          <motion.div
+            animate={{ y: [0, -12, 0] }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="relative w-full flex items-center justify-center"
+          >
             <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-125 rounded-full pointer-events-none bg-black/20 border border-[#22d3ee]/6 shadow-[0_0_80px_rgba(34,211,238,0.04),inset_0_0_80px_rgba(168,85,247,0.04)] animate-[spin_20s_linear_infinite]" />
             <HolographicCard />
-          </div>
+          </motion.div>
         </div>
       </SideRays>
     </>
