@@ -44,3 +44,35 @@ test("legacy claims and placeholder copy are gone", async ({ page }) => {
     page.getByText(/senior software engineer|100\+|coming soon|create next app|my portofolio|things i/i),
   ).toHaveCount(0);
 });
+
+test.describe("sticky-header anchor landings", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  for (const width of [320, 390, 768]) {
+    test(`wordmark and skip link land below the header at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      const kicker = page.locator("#top p").first();
+      const header = page.locator("header");
+      const kickerClearsHeader = async () => {
+        const headerBottom = await header.evaluate((el) => el.getBoundingClientRect().bottom);
+        const kickerTop = await kicker.evaluate((el) => el.getBoundingClientRect().top);
+        return kickerTop >= headerBottom;
+      };
+
+      await page.locator("#contact").scrollIntoViewIfNeeded();
+      await page.getByRole("link", { name: "Fariz Alwasi" }).click();
+      await page.waitForTimeout(200);
+      expect(await kickerClearsHeader()).toBe(true);
+
+      await page.goto("/");
+      await page.locator("#contact").scrollIntoViewIfNeeded();
+      await page.keyboard.press("Tab");
+      const skip = page.getByRole("link", { name: "Skip to content" });
+      await expect(skip).toBeFocused();
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(200);
+      expect(await kickerClearsHeader()).toBe(true);
+    });
+  }
+});

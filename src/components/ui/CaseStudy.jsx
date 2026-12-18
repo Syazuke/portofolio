@@ -31,7 +31,7 @@ export default function CaseStudy({ project, reverse = false }) {
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Visit ${project.name} site (opens in a new tab)`}
+          aria-label={`Visit site: ${project.name} (opens in a new tab)`}
           className={`link-underline mt-6 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium ${linkClass}`}
         >
           Visit site <ArrowUpRight aria-hidden="true" size={16} />
@@ -48,7 +48,7 @@ export default function CaseStudy({ project, reverse = false }) {
           alt={project.alt}
           domain={project.domain}
           sizes="(min-width: 1024px) 700px, 100vw"
-          imageClassName="transition-transform duration-[400ms] ease-out group-hover:scale-[1.02] group-focus-within:scale-[1.02] motion-reduce:transform-none"
+          imageClassName="transition-transform duration-[400ms] ease-out motion-safe:group-hover:scale-[1.02] motion-safe:group-focus-within:scale-[1.02] motion-reduce:transition-none"
         />
       </figure>
     </article>

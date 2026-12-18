@@ -21,7 +21,7 @@ export default function BrowserFrame({
           {domain}
         </span>
       </div>
-      <div className={`relative mt-1.5 aspect-[16/10] overflow-hidden rounded-[6px] bg-paper ${imageClassName}`}>
+      <div className="relative mt-1.5 aspect-[16/10] overflow-hidden rounded-[6px] bg-paper">
         <Image
           src={src}
           alt={alt}
@@ -29,7 +29,7 @@ export default function BrowserFrame({
           sizes={sizes}
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : undefined}
-          className="object-cover object-top"
+          className={`object-cover object-top ${imageClassName}`}
         />
       </div>
     </div>

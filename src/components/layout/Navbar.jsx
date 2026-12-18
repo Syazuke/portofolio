@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navLinks, site } from "@/lib/content";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -18,11 +19,27 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  function handleMobileNavClick(event) {
+    const href = event.currentTarget.getAttribute("href") ?? "";
+    setOpen(false);
+    if (href.startsWith("#")) {
+      const target = document.querySelector(href);
+      if (target) {
+        window.requestAnimationFrame(() => target.focus({ preventScroll: true }));
+      }
+    } else {
+      toggleRef.current?.focus();
+    }
+  }
 
   return (
     <header
@@ -33,6 +50,7 @@ export default function Navbar() {
       <div className="shell flex h-16 items-center justify-between gap-4 md:h-[76px]">
         <a
           href="#top"
+          onClick={() => setOpen(false)}
           className="font-serif text-[1.35rem] leading-none tracking-[-0.01em] text-ink"
         >
           Fariz Alwasi
@@ -58,6 +76,7 @@ export default function Navbar() {
             Email <ArrowUpRight aria-hidden="true" size={15} />
           </a>
           <button
+            ref={toggleRef}
             type="button"
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -77,7 +96,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setOpen(false)}
+                onClick={handleMobileNavClick}
                 className="py-2 font-serif text-2xl text-ink"
               >
                 {link.label}
@@ -85,7 +104,7 @@ export default function Navbar() {
             ))}
             <a
               href={`mailto:${site.email}`}
-              onClick={() => setOpen(false)}
+              onClick={handleMobileNavClick}
               className="link-underline mt-3 w-fit text-[0.9375rem] text-ink-soft"
             >
               {site.email}

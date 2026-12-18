@@ -14,7 +14,7 @@ test("selected work presents both shipped projects", async ({ page }) => {
   await expect(
     dkm.getByText("Solo build · Next.js, React, Tailwind CSS, MySQL · 2025"),
   ).toBeVisible();
-  const dkmLink = dkm.getByRole("link", { name: "Visit DKM Ayatul Muthmainnah site (opens in a new tab)" });
+  const dkmLink = dkm.getByRole("link", { name: "Visit site: DKM Ayatul Muthmainnah (opens in a new tab)" });
   await expect(dkmLink).toHaveAttribute("href", "https://ayatul-muthmainnah.vercel.app/");
   await expect(dkmLink).toHaveAttribute("target", "_blank");
   await expect(dkmLink).toHaveAttribute("rel", "noopener noreferrer");
@@ -24,7 +24,7 @@ test("selected work presents both shipped projects", async ({ page }) => {
   await expect(lb.getByRole("heading", { level: 3, name: "Little Blueming" })).toBeVisible();
   await expect(lb.getByText("A florist's catalog that ends in WhatsApp.")).toBeVisible();
   await expect(lb.getByText("Solo build · Next.js, React, Tailwind CSS · 2025")).toBeVisible();
-  const lbLink = lb.getByRole("link", { name: "Visit Little Blueming site (opens in a new tab)" });
+  const lbLink = lb.getByRole("link", { name: "Visit site: Little Blueming (opens in a new tab)" });
   await expect(lbLink).toHaveAttribute("href", "https://little-blueming.vercel.app/");
   await expect(lbLink).toHaveAttribute("target", "_blank");
   await expect(lbLink).toHaveAttribute("rel", "noopener noreferrer");
@@ -55,5 +55,24 @@ test.describe("mobile case studies", () => {
     const body = dkm.getByText(/The mosque needed one portal/);
     const box = await body.boundingBox();
     expect(box.width).toBeGreaterThan(280);
+  });
+});
+
+test.describe("reduced motion case studies", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("case-study screenshot does not zoom on hover", async ({ page }) => {
+    await page.goto("/");
+    const article = page.locator("#work-dkm-ayatul-muthmainnah");
+    await article.scrollIntoViewIfNeeded();
+    await article.hover();
+    await page.waitForTimeout(450);
+    const scaled = await article.locator("figure").evaluate((figure) =>
+      [...figure.querySelectorAll("*")].filter((node) => {
+        const scale = getComputedStyle(node).scale;
+        return scale !== "none" && scale !== "1";
+      }).length,
+    );
+    expect(scaled).toBe(0);
   });
 });

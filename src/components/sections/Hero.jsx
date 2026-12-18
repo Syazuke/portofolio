@@ -7,7 +7,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="shell pb-[clamp(64px,9vw,128px)] pt-[clamp(48px,7vw,104px)]"
+      className="shell scroll-mt-24 pb-[clamp(64px,9vw,128px)] pt-[clamp(48px,7vw,104px)]"
     >
       <div className="grid grid-cols-12 items-start gap-x-6 gap-y-14 lg:gap-x-8">
         <div className="col-span-12 lg:col-span-7 lg:pr-10">

@@ -37,7 +37,7 @@ export default function WorkShelf({ projects }) {
           <motion.a
             key={project.slug}
             href={`#work-${project.slug}`}
-            aria-label={`See the ${project.name} case study`}
+            aria-label={`${project.domain} — see the ${project.name} case study`}
             className={`shelf-card block ${LAYOUT[index] ?? "relative w-full"}`}
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") setActive(index);

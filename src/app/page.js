@@ -15,7 +15,7 @@ export default function Home() {
         Skip to content
       </a>
       <Navbar />
-      <main id="main">
+      <main id="main" className="scroll-mt-24">
         <Hero />
         <Work />
         <About />

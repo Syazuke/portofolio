@@ -6,7 +6,8 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-24 border-t border-rule"
+      tabIndex={-1}
+      className="scroll-mt-24 border-t border-rule focus:outline-none"
     >
       <div className="shell section-pad">
         <h2

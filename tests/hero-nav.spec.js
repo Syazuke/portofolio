@@ -38,6 +38,29 @@ test.describe("hero and desktop navigation", () => {
 test.describe("mobile navigation", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
+  test("keyboard closes the menu back to the toggle and focuses the chosen section", async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: "Open menu" });
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
+
+    await page.keyboard.press("Tab");
+    await expect(
+      page.locator("#mobile-menu").getByRole("link", { name: "Work", exact: true }),
+    ).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#mobile-menu")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#work$/);
+    await expect(page.locator("#work")).toBeFocused();
+  });
+
   test("menu opens, closes on Escape, and closes after choosing a link", async ({ page }) => {
     await page.goto("/");
     const toggle = page.getByRole("button", { name: "Open menu" });

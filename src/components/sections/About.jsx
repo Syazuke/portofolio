@@ -3,7 +3,12 @@ import { capabilities } from "@/lib/content";
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-24 border-t border-rule">
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      tabIndex={-1}
+      className="scroll-mt-24 border-t border-rule focus:outline-none"
+    >
       <div className="shell section-pad">
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 lg:gap-x-8">
           <h2 id="about-title" className="section-title col-span-12 text-ink lg:col-span-3">
