@@ -1,0 +1,47 @@
+const { test, expect } = require("@playwright/test");
+
+test("selected work presents both shipped projects", async ({ page }) => {
+  await page.goto("/");
+  const work = page.locator("#work");
+  await expect(work.getByRole("heading", { level: 2, name: "Selected work" })).toBeVisible();
+  await expect(work.getByText("Two products in production. Both built solo.")).toBeVisible();
+
+  const dkm = page.locator("#work-dkm-ayatul-muthmainnah");
+  await expect(
+    dkm.getByRole("heading", { level: 3, name: "DKM Ayatul Muthmainnah" }),
+  ).toBeVisible();
+  await expect(dkm.getByText("Zakat, infaq, and school fee payments for a neighborhood mosque.")).toBeVisible();
+  await expect(
+    dkm.getByText("Solo build · Next.js, React, Tailwind CSS, MySQL · 2025"),
+  ).toBeVisible();
+  const dkmLink = dkm.getByRole("link", { name: "Visit DKM Ayatul Muthmainnah site (opens in a new tab)" });
+  await expect(dkmLink).toHaveAttribute("href", "https://ayatul-muthmainnah.vercel.app/");
+  await expect(dkmLink).toHaveAttribute("target", "_blank");
+  await expect(dkmLink).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(dkmLink).toHaveText("Visit site");
+
+  const lb = page.locator("#work-little-blueming");
+  await expect(lb.getByRole("heading", { level: 3, name: "Little Blueming" })).toBeVisible();
+  await expect(lb.getByText("A florist's catalog that ends in WhatsApp.")).toBeVisible();
+  await expect(lb.getByText("Solo build · Next.js, React, Tailwind CSS · 2025")).toBeVisible();
+  const lbLink = lb.getByRole("link", { name: "Visit Little Blueming site (opens in a new tab)" });
+  await expect(lbLink).toHaveAttribute("href", "https://little-blueming.vercel.app/");
+  await expect(lbLink).toHaveAttribute("target", "_blank");
+  await expect(lbLink).toHaveAttribute("rel", "noopener noreferrer");
+
+  const workImages = page.locator("#work img");
+  await expect(workImages).toHaveCount(2);
+  for (let i = 0; i < 2; i += 1) {
+    await workImages.nth(i).scrollIntoViewIfNeeded();
+  }
+  await expect
+    .poll(() =>
+      workImages.evaluateAll(
+        (imgs) => imgs.length === 2 && imgs.every((img) => img.complete && img.naturalWidth > 0),
+      ),
+    )
+    .toBe(true);
+
+  await expect(page.getByText(/coming soon/i)).toHaveCount(0);
+  await expect(page.getByText(/things i/i)).toHaveCount(0);
+});
