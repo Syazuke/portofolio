@@ -45,3 +45,15 @@ test("selected work presents both shipped projects", async ({ page }) => {
   await expect(page.getByText(/coming soon/i)).toHaveCount(0);
   await expect(page.getByText(/things i/i)).toHaveCount(0);
 });
+
+test.describe("mobile case studies", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("case-study text spans the column instead of one grid track", async ({ page }) => {
+    await page.goto("/");
+    const dkm = page.locator("#work-dkm-ayatul-muthmainnah");
+    const body = dkm.getByText(/The mosque needed one portal/);
+    const box = await body.boundingBox();
+    expect(box.width).toBeGreaterThan(280);
+  });
+});

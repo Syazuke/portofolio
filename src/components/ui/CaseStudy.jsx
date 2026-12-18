@@ -13,7 +13,7 @@ export default function CaseStudy({ project, reverse = false }) {
       className="group grid scroll-mt-24 grid-cols-12 gap-x-6 gap-y-8 lg:gap-x-8"
     >
       <div
-        className={`lg:row-start-1 lg:self-center ${
+        className={`col-span-12 lg:row-start-1 lg:self-center ${
           reverse ? "lg:col-span-4 lg:col-start-1" : "lg:col-span-4 lg:col-start-9"
         }`}
       >
@@ -39,7 +39,7 @@ export default function CaseStudy({ project, reverse = false }) {
       </div>
 
       <figure
-        className={`lg:row-start-1 ${
+        className={`col-span-12 lg:row-start-1 ${
           reverse ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-7 lg:col-start-1"
         }`}
       >
