@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import Work from "@/components/sections/Work";
+import About from "@/components/sections/About";
 import Contact from "@/app/component/moleculs/Contact";
 import Footer from "@/app/component/moleculs/Footer";
 
@@ -17,6 +18,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Work />
+        <About />
         <Contact />
       </main>
       <Footer />
