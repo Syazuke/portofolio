@@ -179,16 +179,17 @@ The work shelf shows the two real screenshots, one large and one smaller and
 offset, each in a thin browser frame with a URL pill (no traffic-light dots).
 
 **Selected work.** Two case studies, each with: project name, one-line summary,
-a short paragraph covering the problem and the approach, role, stack, year, a
-"Visit site" link, and a large screenshot. No "Coming soon" cards.
+a short paragraph covering the problem and the approach, a meta line
+("Solo build · Next.js, React, Tailwind CSS · 2025"), a "Visit site" link, and
+a large screenshot. No "Coming soon" cards.
 
 - DKM Ayatul Muthmainnah. Zakat, infaq, and school fee payments for a
   neighborhood mosque. The work replaces paper records and manual SPP
   collection with a Next.js app: zakat calculator, payment records, and SPP
-  billing. Stack: Next.js, React, Tailwind CSS, MySQL.
+  billing. Solo build, 2025. Stack: Next.js, React, Tailwind CSS, MySQL.
 - Little Blueming. A florist catalog that ends in WhatsApp. The work replaces
   ad-hoc DM ordering with a lightweight catalog and a custom bouquet request
-  flow. Stack: Next.js, React, Tailwind CSS.
+  flow. Solo build, 2025. Stack: Next.js, React, Tailwind CSS.
 
 **About.** Two short paragraphs in first person: what he builds, how he works,
 what he is learning. Small square portrait, 112px, treated with a subtle
@@ -201,8 +202,9 @@ primary action, then GitHub, Instagram, LinkedIn as text links.
 
 **Footer.** "© 2026 Fariz Alwasi" and "Built with Next.js and Tailwind CSS".
 
-Metadata: title "Fariz Alwasi, Web Developer"; a one-sentence description; the
-existing portrait or a project screenshot as the social image.
+Metadata: title "Fariz Alwasi, Web Developer"; a one-sentence description; a
+social image only once a production URL exists, built from a project screenshot
+at 1200×630.
 
 ## Motion
 
@@ -235,6 +237,14 @@ existing portrait or a project screenshot as the social image.
   the mobile navigation. Everything else stays a server component.
 - Images via `next/image` with explicit `sizes`; screenshots keep their aspect
   ratio to avoid layout shift.
+- Re-capture both project screenshots from the live sites before building, at
+  2× the case-study slot, in a clean page state with no seasonal banners, at a
+  full browser viewport. Crop the DKM capture so the benefits list is not cut.
+  Save them under `public/work/`; the new files define the case-study aspect
+  ratios.
+- No production domain yet. Read `NEXT_PUBLIC_SITE_URL` for `metadataBase` with
+  `http://localhost:3000` as the development fallback, and emit the social image
+  only when the variable is set.
 - Delete the unused stats data (`MyProject`), the `LogoInCard` list, and the
   placeholder project entries. Rebuild the content module around the real
   projects, navigation, and social links.
@@ -250,6 +260,7 @@ existing portrait or a project screenshot as the social image.
 - Keyboard only: skip link works, focus is always visible, the mobile menu opens
   and closes, all links reachable.
 - Reduced motion removes all movement.
+- Screenshots are sharp at 2× and show no seasonal or clipped content.
 - Every claim on the page is true and every link resolves.
 - A first-time visitor can name both projects and find the email within ten
   seconds.
@@ -261,7 +272,10 @@ timing, the precise duotone treatment of the portrait, the browser-frame
 chrome, and the decision to keep or drop the portrait if it does not sit well
 at small size.
 
-## Open content call
+## Content facts
+
+Both projects are solo builds shipped in 2025, confirmed by Fariz. The case
+studies use that meta line.
 
 The current hero claims eight years and seniority while the profile card says
 "Mahasiswa Aktif". This design removes both claims and positions Fariz as a web
