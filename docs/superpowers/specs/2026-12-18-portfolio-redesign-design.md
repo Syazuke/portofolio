@@ -1,7 +1,7 @@
 # Portfolio redesign: studio dossier
 
 Date: 2026-12-18
-Status: approved in conversation, pending written-doc review
+Status: approved 2026-12-18
 
 ## Intent and why
 
